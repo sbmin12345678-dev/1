@@ -1,0 +1,6 @@
+anthropic>=2.21
+numpy
+sounddevice
+vosk
+gTTS
+adafruit-circuitpython-servokit

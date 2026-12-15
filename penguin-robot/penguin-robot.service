@@ -1,0 +1,16 @@
+# 전원 켜면 로봇이 자동으로 깨어나게 하는 설정 (README의 '자동 실행' 참고)
+[Unit]
+Description=Penguin robot
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/penguin-robot
+EnvironmentFile=/home/pi/penguin-robot/.env
+ExecStart=/home/pi/penguin-robot/venv/bin/python main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
