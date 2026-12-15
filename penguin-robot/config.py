@@ -35,10 +35,12 @@ SERVO_CENTER = {
     "flipper_l": 90, "flipper_r": 90,
 }
 
-# 반대로 장착된 서보는 True (예: 오른쪽 다리는 보통 거울 대칭이라 뒤집힘)
+# 반대로 장착된 서보는 True.
+# 3d/ 폴더의 설계는 양쪽 다리 서보가 '같은 방향'으로 들어가서 다리는 전부 False가 기본.
+# motion_test.py로 확인했을 때 한쪽만 반대로 움직이면 그쪽을 True로.
 SERVO_REVERSED = {
-    "hip_l": False, "hip_r": True,
-    "ankle_l": False, "ankle_r": True,
+    "hip_l": False, "hip_r": False,
+    "ankle_l": False, "ankle_r": False,
     "jaw": False, "beak_push": False,
     "flipper_l": False, "flipper_r": True,
 }
@@ -46,7 +48,7 @@ SERVO_REVERSED = {
 # 안전 범위 — 이 이상 돌리면 기구가 부딪히는 각도 (센터 기준 ±)
 SERVO_LIMIT = {
     "hip_l": 40, "hip_r": 40,
-    "ankle_l": 35, "ankle_r": 35,
+    "ankle_l": 25, "ankle_r": 25,   # 3D 설계상 25도 넘으면 다리 박스가 바닥에 닿음
     "jaw": 35, "beak_push": 40,
     "flipper_l": 70, "flipper_r": 70,
 }
